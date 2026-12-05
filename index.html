@@ -203,6 +203,21 @@ section.block.tight{padding:52px 0}
 .event-byline{font-size:14.5px;color:var(--muted);margin:0 0 22px;max-width:720px}
 .event-byline strong{color:var(--ink)}
 .prose .sources{font-size:14.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:32px}
+/* Post actions (Like / Share / Copy link) — every Recent Events post */
+.post-actions{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;max-width:760px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+.post-actions .pa-btn{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.post-actions .pa-btn:hover{border-color:var(--teal);color:var(--teal-bright)}
+.post-actions .pa-like .pa-heart{color:var(--muted)}
+.post-actions .pa-like.liked{background:var(--teal);border-color:var(--teal);color:#04263A}
+.post-actions .pa-like.liked .pa-heart{color:#04263A}
+.post-actions .pa-count{font-weight:800;margin-left:2px}
+.post-actions .pa-share{display:inline-flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.post-actions .pa-label{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.07em;color:var(--muted)}
+.post-actions .pa-icon{display:inline-flex;align-items:center;justify-content:center;color:var(--ink);background:var(--surface);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 11px;line-height:0}
+.post-actions .pa-icon:hover{border-color:var(--teal);color:var(--teal-bright)}
+.post-actions .pa-icon svg{height:17px;width:auto;display:block}
+.post-actions .pa-status{color:var(--muted);font-size:14px;min-width:5.2em}
+.pa-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* About */
 .timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:30px;display:grid;gap:30px}
@@ -1233,8 +1248,125 @@ function renderEvent(slug){
     +(e.todoFirst ? '' : '<h2>What everyone needs to do in response</h2>'+e.todo)
     +'<p class="sources"><em>Sources: '+e.sources+'</em></p></div>'
     +'<div class="callout" style="max-width:760px"><p><strong>Want this kind of judgment applied to your business?</strong> The Baseline Sprint turns the headlines into your ranked priorities and a 90-day roadmap. <a href="#/contact" data-nav>Get in touch →</a></p></div>'
+    +postActionsHTML(e)
     +(EVENTS.length>1 ? '<p style="margin-top:34px" class="mono"><span style="font-size:12px;color:var(--muted)">MORE RECENT EVENTS → </span><a href="#/recent-events/'+next.slug+'" data-nav style="font-family:Spectral,serif;font-size:19px">'+next.title+'</a></p>' : '');
+  wirePostActions();
   return e;
+}
+
+/* ---------- Post actions: Like / Share / Copy link ----------
+ * One shared action row for every Recent Events post, emitted by
+ * renderEvent() via postActionsHTML(e) and wired by wirePostActions(),
+ * so every current and future post gets the controls automatically.
+ * LIKES ARE LOCAL, ON PURPOSE: this site is static and has no backend,
+ * so a like is stored only in the visitor's own browser (localStorage,
+ * keyed by post slug) and the count shown is that visitor's own like: 1.
+ * No global counter exists, no count is ever invented, and nothing is
+ * sent anywhere. Share links are plain share-intent URLs with inline
+ * SVG icons — no widgets, SDKs, or trackers, and no X/Twitter. */
+var PA_LIKE_KEY = "safertogether-liked-posts";
+var PA_ICON_FB = '<svg viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M80 299.3l0 212.7 116 0 0-212.7 86.5 0 18-97.8-104.5 0 0-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 .4 37 1.2l0-88.7C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4l0 42.1-66 0 0 97.8 66 0z"/></svg>';
+var PA_ICON_THREADS = '<svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M340.8 238c-.6-69.6-38.3-111.5-102-111.5-42.5 0-78.3 19.2-97.1 49.9l41.2 28.7c10.7-16.8 25.4-30.8 52.4-30.8 30.5 0 46.3 17 50.8 48.5-14.7-2.3-29.5-3.5-44.6-3.5-82.4 0-121.1 37.3-121.1 86.6s38.8 79.7 95.9 79.7c62.7 0 100.1-42.2 115.4-94.5 15.9 7.2 26.9 24 26.9 49.3 0 67.6-78 104.5-144.1 104.5-97.5 0-161.3-64-161.3-168.2 0-127.6 84.3-209.4 197.6-209.4 76 0 113.6 33.4 139.2 78.1L432 115.9c-27.8-58-89.9-99.5-183.1-99.5-148.5 0-249.5 105.4-249.5 258.2 0 139.8 98.9 220.9 216.7 220.9 97.4 0 195.8-56.8 195.8-154 0-50.8-29.2-84.5-71.2-103.5zM214.4 334.9c-21.5 0-40.4-10.2-40.4-29 0-29.6 36.4-38.6 72-38.6 13.5 0 26.8 .9 38.5 3.5-8.4 38.5-33.4 64.2-70 64.2l0 0z"/></svg>';
+var PA_ICON_EMAIL = '<svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg>';
+function postURL(slug){ return "https://safertogether.us/#/recent-events/"+slug; }
+function postActionsHTML(e){
+  return '<div class="post-actions" data-post-actions data-slug="'+e.slug+'">'
+    +'<button type="button" class="pa-btn pa-like" data-like aria-pressed="false" aria-label="Like this post"><span class="pa-heart" aria-hidden="true">&#9829;</span> Like <span class="pa-count" data-like-count hidden>1</span></button>'
+    +'<span class="pa-share"><span class="pa-label">SHARE</span>'
+    +'<button type="button" class="pa-btn" data-share hidden>Share&#8230;</button>'
+    +'<a class="pa-icon" data-share-fb target="_blank" rel="noopener" aria-label="Share on Facebook" title="Share on Facebook">'+PA_ICON_FB+'<span class="pa-vh">Share on Facebook</span></a>'
+    +'<a class="pa-icon" data-share-threads target="_blank" rel="noopener" aria-label="Share on Threads" title="Share on Threads">'+PA_ICON_THREADS+'<span class="pa-vh">Share on Threads</span></a>'
+    +'<a class="pa-icon" data-share-email aria-label="Share by email" title="Share by email">'+PA_ICON_EMAIL+'<span class="pa-vh">Share by email</span></a>'
+    +'</span>'
+    +'<button type="button" class="pa-btn" data-copy-link>Copy link</button>'
+    +'<span class="pa-status" data-copy-status role="status" aria-live="polite"></span>'
+    +'</div>';
+}
+function paLoadLikes(){
+  try{ var list=JSON.parse(window.localStorage.getItem(PA_LIKE_KEY)||"[]"); return Array.isArray(list)?list:[]; }
+  catch(err){ return []; }
+}
+function paSaveLikes(list){
+  try{ window.localStorage.setItem(PA_LIKE_KEY, JSON.stringify(list)); }
+  catch(err){ /* Private mode and friends: the like still shows for this visit. */ }
+}
+function wirePostActions(){
+  var row=document.querySelector("#eventBody [data-post-actions]");
+  if(!row) return;
+  var slug=row.getAttribute("data-slug");
+  var e=EVENTS.filter(function(x){return x.slug===slug;})[0];
+  var title=e?e.title:document.title;
+  var url=postURL(slug);
+
+  /* Like — per-visitor toggle, keyed by this post's slug. */
+  var likeBtn=row.querySelector("[data-like]");
+  if(likeBtn){
+    likeBtn.setAttribute("aria-label","Like this post: "+title);
+    var count=likeBtn.querySelector("[data-like-count]");
+    var renderLike=function(){
+      var liked=paLoadLikes().indexOf(slug)!==-1;
+      likeBtn.classList.toggle("liked",liked);
+      likeBtn.setAttribute("aria-pressed",liked?"true":"false");
+      if(count){ count.textContent=liked?"1":""; count.hidden=!liked; }
+    };
+    likeBtn.addEventListener("click",function(){
+      var likes=paLoadLikes(); var i=likes.indexOf(slug);
+      if(i===-1) likes.push(slug); else likes.splice(i,1);
+      paSaveLikes(likes); renderLike();
+    });
+    renderLike();
+  }
+
+  /* Share — plain share-intent links; hrefs built here so each post
+     shares its own URL and title. */
+  var fb=row.querySelector("[data-share-fb]");
+  if(fb) fb.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url);
+  var th=row.querySelector("[data-share-threads]");
+  if(th) th.href="https://www.threads.net/intent/post?text="+encodeURIComponent(title+" — Safer Together, Recent Events: "+url);
+  var em=row.querySelector("[data-share-email]");
+  if(em) em.href="mailto:?subject="+encodeURIComponent(title+" — Safer Together")+"&body="+encodeURIComponent("A Recent Events post from Safer Together I thought you'd like:\n\n"+title+"\n"+url);
+
+  /* Native share sheet where the browser offers one; the plain
+     links above stay as the always-available fallback. */
+  var shareBtn=row.querySelector("[data-share]");
+  if(shareBtn && navigator.share){
+    shareBtn.hidden=false;
+    shareBtn.addEventListener("click",function(){
+      navigator.share({title:title, text:title+" — Safer Together", url:url})
+        .catch(function(){ /* Visitor closed the share sheet — fine. */ });
+    });
+  }
+
+  /* Copy link — Clipboard API, with a pre-clipboard fallback. */
+  var copyBtn=row.querySelector("[data-copy-link]");
+  if(copyBtn){
+    var status=row.querySelector("[data-copy-status]");
+    var timer=null;
+    var done=function(){
+      if(!status) return;
+      status.textContent="Link copied";
+      window.clearTimeout(timer);
+      timer=window.setTimeout(function(){ status.textContent=""; },2500);
+    };
+    var fallbackCopy=function(){
+      var ta=document.createElement("textarea");
+      ta.value=url;
+      ta.setAttribute("readonly","");
+      ta.style.position="absolute";
+      ta.style.left="-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand("copy"); done(); }catch(err){ /* Nothing more to try. */ }
+      document.body.removeChild(ta);
+    };
+    copyBtn.addEventListener("click",function(){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done,fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    });
+  }
 }
 
 /* ---------- Render: FAQs ---------- */
