@@ -8,13 +8,13 @@
 <meta property="og:title" content="Safer Together — Safer Systems. Smarter Teams." />
 <meta property="og:description" content="Senior security judgment, right-sized for small businesses. Advice and training aligned to the NIST Cybersecurity Framework 2.0." />
 <meta property="og:type" content="website" />
-<meta property="og:image" content="https://safertogether.us/og-the-attacker-was-an-agent.jpg" />
+<meta property="og:image" content="https://safertogether.us/og-the-patch-was-the-payload.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:alt" content="An autonomous AI agent attacked Perplexity hunting Amazon Bedrock credentials — and every probe was blocked — Safer Together, Recent Events" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://safertogether.us/og-the-attacker-was-an-agent.jpg" />
+<meta name="twitter:image" content="https://safertogether.us/og-the-patch-was-the-payload.jpg" />
 <link rel="icon" href="data:," />
 <title>Safer Together — Cybersecurity Advice for Small Businesses | Safer Systems. Smarter Teams.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -256,7 +256,7 @@ section.block.tight{padding:52px 0}
 form .field{margin-bottom:20px}
 label.fl{display:block;font-weight:600;font-size:15px;margin-bottom:7px}
 label.fl small{font-weight:400;color:var(--muted)}
-input[type=text],input[type=email],select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+input[type=text],input[type=email],input[type=password],select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
 textarea{min-height:110px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
 ::placeholder{color:var(--muted);opacity:1}
@@ -325,6 +325,23 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-of
 .book-body .byline{font-size:14px;color:var(--muted)}
 .book-body .pitch{color:var(--ink-2);font-size:16px;margin-bottom:0}
 @media (max-width:640px){.book-card{grid-template-columns:1fr}.book-cover{aspect-ratio:auto;height:330px}.book-cover.tbd{height:auto;min-height:220px}}
+
+/* Client payment */
+.client-wrap{max-width:640px}
+.client-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+.client-gate[hidden],.client-pay[hidden]{display:none}
+.client-pay-btn{display:block;text-align:center;font-size:18px;padding:16px 28px;border-radius:11px}
+.client-fine{font-size:14.5px;color:var(--muted);margin:18px 0 0;text-align:center;line-height:1.55}
+.client-fine a{color:var(--teal);text-decoration:none}
+.client-fine a:hover{text-decoration:underline}
+.client-lock{margin-top:22px;background:none;border:0;padding:0;font-size:14px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.client-lock:hover{color:var(--teal)}
+.client-policy{margin-top:44px;border-top:1px solid var(--line);padding-top:30px}
+.client-policy h2{font-size:26px;margin-bottom:10px}
+.client-policy p{color:var(--ink-2);font-size:16px;margin:0}
+.client-policy a{color:var(--teal);text-decoration:none}
+.client-policy a:hover{text-decoration:underline}
+@media (max-width:640px){.client-card{padding:24px 20px}}
 
 /* CTA band + footer */
 .cta-band{background:var(--amber);border-radius:18px;padding:44px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;margin:20px 0 76px}
@@ -405,6 +422,7 @@ window.stTrack=function(ev){try{if(window.fbq)fbq('track','Lead');if(window.gtag
       <a href="#/insights" data-nav data-page-link="insights">Insights</a>
       <a href="#/recent-events" data-nav data-page-link="recent-events">Recent Events</a>
       <a href="#/contact" data-nav data-page-link="contact">Get in Touch</a>
+      <a href="#/client" data-nav data-page-link="client">Client login</a>
     </nav>
     <a class="head-cta" href="#/contact" data-nav>Get in touch</a>
   </div>
@@ -824,6 +842,41 @@ window.stTrack=function(ev){try{if(window.fbq)fbq('track','Lead');if(window.gtag
     </section>
   </div>
 </div>
+<!-- ============ CLIENT ============ -->
+<div class="page" data-page="client">
+  <div class="wrap">
+    <section class="block tight">
+      <div class="client-wrap">
+        <div id="clientGate" class="client-gate">
+          <p class="eyebrow">Client access</p>
+          <h1 style="font-size:clamp(40px,5.4vw,58px);max-width:640px;margin-bottom:14px">Client login</h1>
+          <p class="lede" style="max-width:560px">Enter the password from your invoice or engagement letter to continue to payment.</p>
+          <div class="client-card">
+            <form id="clientGateForm" novalidate>
+              <div class="field"><label class="fl" for="clientPw">Password</label><input type="password" id="clientPw" autocomplete="current-password" placeholder="Enter password"><div class="err" id="clientPwErr">That password doesn&rsquo;t match. Please check it and try again.</div></div>
+              <button type="submit" class="btn btn-primary" style="border:0;width:100%;font-size:17px">Continue</button>
+              <p style="font-size:14px;color:var(--muted);margin:16px 0 0">No password yet? Write to <a href="mailto:karel@safertogether.us">karel@safertogether.us</a> or call <a href="tel:+19252907043">(925) 290-7043</a>.</p>
+            </form>
+          </div>
+        </div>
+        <div id="clientPay" class="client-pay" hidden>
+          <p class="eyebrow">Client payment</p>
+          <h1 style="font-size:clamp(40px,5.4vw,58px);max-width:640px;margin-bottom:14px">Pay for consulting services</h1>
+          <p class="lede" style="max-width:600px">Clients of Safer Together Protection LLC can pay for cybersecurity consulting services here. Enter the amount shown on your invoice or engagement letter — you will be taken to Stripe&rsquo;s secure checkout to complete the payment.</p>
+          <div class="client-card">
+            <a class="btn btn-primary client-pay-btn" href="https://buy.stripe.com/test_14A6oGcfqeeO4qu39v3Ru02" target="_blank" rel="noopener noreferrer">Pay with Stripe</a>
+            <p class="client-fine">Payments are processed securely by Stripe. Questions: <a href="mailto:karel@safertogether.us">karel@safertogether.us</a> or <a href="tel:+19252907043">(925) 290-7043</a>.</p>
+          </div>
+          <button type="button" class="client-lock" id="clientLock">Lock this page</button>
+        </div>
+        <div class="client-policy">
+          <h2>Payment and refund policy</h2>
+          <p>Safer Together Protection LLC provides cybersecurity consulting services. Fees for services already rendered are not refundable. Any amount prepaid for work that has not yet been performed will be refunded in full if the engagement is cancelled before that work begins. Payments made in error will be refunded in full. To request a refund, contact <a href="mailto:karel@safertogether.us">karel@safertogether.us</a> or <a href="tel:+19252907043">(925) 290-7043</a>.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
 </main>
 
 <footer class="site-foot">
@@ -840,6 +893,7 @@ window.stTrack=function(ev){try{if(window.fbq)fbq('track','Lead');if(window.gtag
         <li><a href="#/insights" data-nav>Insights</a></li>
         <li><a href="#/recent-events" data-nav>Recent Events</a></li>
         <li><a href="#/contact" data-nav>Get in Touch</a></li>
+        <li><a href="#/client" data-nav>Client login</a></li>
       </ul></div>
       <div><h4>SERVICES</h4><ul>
         <li><a href="#/services" data-nav>Security Baseline Sprint</a></li>
@@ -901,6 +955,11 @@ var ARTICLES = [
 ];
 
 var EVENTS = [
+ {slug:"the-patch-was-the-payload", title:"The patch was the payload", meta:"A deliberate backdoor sat undiscovered for a whole year in Debian's anacron package — the small scheduler that runs daily, weekly, and monthly jobs on machines that are not always on, and runs them as root. Planted in December 2025, it survived twelve months of releases, reviews, and downstream imports before Google Security found it while auditing Debian packages, told Debian privately on December 23, and disclosed it publicly on December 24. By then the backdoored code had already shipped, installed by default, in Ubuntu 26.10's desktop release.", summary:"A deliberate backdoor sat undiscovered for a whole year in Debian's anacron package — the small scheduler that runs daily, weekly, and monthly jobs on machines that are not always on, and runs them as root. Planted in December 2025, it survived twelve months of releases, reviews, and downstream imports before Google Security found it while auditing Debian packages, told Debian privately on December 23, and disclosed it publicly on December 24.", date:"December 26, 2026",
+  body:"<p>A deliberate backdoor sat undiscovered for a whole year in Debian's anacron package — the small scheduler that runs daily, weekly, and monthly jobs on machines that are not always on, and runs them as root. Planted in December 2025, it survived twelve months of releases, reviews, and downstream imports before Google Security found it while auditing Debian packages, told Debian privately on December 23, and disclosed it publicly on December 24. By then the backdoored code had already shipped, installed by default, in Ubuntu 26.10's desktop release. The patch that planted it was dressed as a security feature. That is the whole story in one sentence, and it is why this one matters more than its severity score suggests.</p><p><strong>The setup.</strong> In November 2025, a bug was filed against anacron in Debian's tracker. About a month later, on December 16, 2025, a commit landed that claimed to fix it. The commit added hash checking for anacron's job scripts — a feature that verifies scheduled scripts have not been modified. On its face, that is hardening. Anyone reviewing the change saw a security improvement to a dormant, root-running utility that almost nobody looks at. The bug report and the fix came from the same account. If that sequence sounds familiar, it should: it is the XZ playbook, run again, on a smaller package. File the problem, supply the solution, let the solution carry the payload.</p><p><strong>The mechanism.</strong> Hidden inside the new code, in an error-message example in <code>readtab.c</code>, sat a base64-encoded SHA-256 hash. It reads as documentation — an example of what a hash looks like. It is actually a fingerprint, chosen by the author, of one specific 4 KB file. Every time anacron runs, the backdoored code checks <code>/tmp</code> for a file named <code>anacron-</code> followed by seven characters, exactly 4,096 bytes. If such a file exists and its contents hash to the hidden value, anacron executes it as root, disguised as a mailer command, and suppresses the job from its own logs. One file, one hash, root execution, no log entry. Google confirmed the mechanism experimentally, by swapping in a hash of their own and watching their file run. The real payload — the 4 KB file the hidden hash matches — has never been seen. It is presumed to be a stager: small, because 4 KB is all it gets, and built to fetch or unpack whatever comes next.</p><p><strong>What it takes to use it.</strong> This is a local trigger, and precision matters here. The backdoor does not open a network port and cannot be reached from the internet. An attacker must already be able to write a file into <code>/tmp</code> on the target machine — as some local user, some sandboxed process, some compromised service account. What the backdoor then provides is the step from that foothold to root, silently, on a schedule. On a single-user laptop, that means an attacker who already runs code as you becomes the administrator of your machine. On a shared server, a build machine, a lab system, or anything with multiple accounts or unprivileged services, the bar is lower: anyone who can write to <code>/tmp</code> can become root. Privilege escalation is not a lesser category of backdoor. It is the category that turns every other small compromise into a total one.</p><p><strong>Who is affected, and who is not.</strong> The backdoor is in anacron versions 2.3-46 through 2.3-53. It reached Debian testing (forky) and unstable (sid), Kali rolling, and Raspbian testing. Most consequentially, Ubuntu picked up version 2.3-50ubuntu1 and shipped it in the Ubuntu 26.10 desktop images released October 15, 2026 — installed by default, running as root, ten weeks before anyone disclosed anything. Tenable confirmed the encoded string is present in the shipped amd64 binary. Just as important is who is not affected: Debian stable is clean (bookworm carries 2.3-36, trixie 2.3-43), and Ubuntu's LTS releases, 26.04 and older, never took the backdoored versions. The exposure sits on the fast-moving side of the Debian family — the branches and interim releases that absorb new package versions quickly. That is also, not coincidentally, where developers and early adopters live.</p><p><strong>The response.</strong> It was fast once the disclosure landed. Debian's security team reverted the commit on December 24 in version 2.3-53.1, for unstable and then testing; Kali shipped the same fixed version on December 25. Ubuntu released 2.3-50ubuntu1.1 for 26.10 on December 25 under security notice USN-9926-1, and the 27.04 development release has 2.3-53.1ubuntu1. The fix in each case removes the entire hash-checking feature, not just the hidden hash — the right call, since the feature itself was the camouflage. Note the trap for anyone checking versions by eye: Ubuntu's fixed 2.3-50ubuntu1.1 sits numerically inside the affected range. The suffix is the difference between backdoored and fixed.</p><p><strong>What this does not establish.</strong> Discipline, as usual. The payload has never been observed, so nobody can say what it does beyond the 4 KB it occupies. No exploitation has been reported — and as Tenable puts it, that does not mean it was never used; a trigger designed to leave no log entry is not going to announce itself in telemetry. The identity behind the account that filed the bug and committed the fix is not established, and the names on the commits are account identities, not proven culprits; nobody should be accused on that basis. And the year the code spent in the tree cuts both ways: a year is a long time for a backdoor to sit unused, and also a long time for it to be used quietly on the relatively small population running testing, unstable, Kali, or an interim Ubuntu. We do not know. Anyone who tells you otherwise is guessing.</p>",
+  take:"<p>Our take. The XZ backdoor was caught by accident, by an engineer who noticed SSH logins taking half a second too long, weeks before it reached stable releases. This one was caught by an audit — Google Security reading Debian packages on purpose — but only after it had shipped in a production desktop distribution. Both catches were luck of a kind: one man's curiosity, one company's audit budget. Neither is a system. The long tail of Linux packaging is thousands of small, dormant, root-running utilities maintained by few people and reviewed by fewer, and the attack that works on them is not a clever exploit. It is a plausible patch. A security feature, offered by the person who filed the bug it fixes, to a package nobody has reason to reread. Defending that tail means auditing it the way Google did — continuously, mechanically, with attention to exactly the changes that present as hardening — and it means treating the fast-moving branches as what they are: the place where unreviewed code meets real machines first. If you run Debian testing, Kali, or an interim Ubuntu because you like living near the front, this is the price of the front. Check your version today.</p>",
+  todo:"<ul><li>Check every Debian-family machine you run: <code>dpkg-query -W anacron</code> (or <code>apt-cache policy anacron</code>). Versions 2.3-46 through 2.3-53 are backdoored — with one exception: Ubuntu 26.10's 2.3-50ubuntu1.1 is the fixed build. Read the full version string, suffix included.</li><li>Update now. Debian testing, unstable, and Kali should land on 2.3-53.1 or later; Ubuntu 26.10 on 2.3-50ubuntu1.1 or later (<code>sudo apt update && sudo apt install --only-upgrade anacron</code>). If your mirror does not offer the fix yet, remove the package (<code>sudo apt remove anacron</code>) until it does — the side effect is only that a machine which is not always on may skip scheduled jobs in the meantime.</li><li>Check for the trace. The payload file, if it was ever dropped, matches a known pattern: <code>grep -laF 'Message-ID:1_LbOyJPOl_kNlU008ZLv4k_Uym-q9aY08ZfuTlk0B0=' /tmp/anacron-*</code>. A hit means the payload was staged on that machine — treat it as a root compromise and rebuild, do not just patch. No hit proves little: whoever dropped the file could delete it afterward.</li><li>Do not stop at the named distributions. Any Debian derivative that imported anacron 2.3-46 or later — Raspbian testing, SparkyLinux, and others — carries the same code. Check the version on the machine in front of you rather than trusting a list, including this one.</li><li>If you run Debian stable or an Ubuntu LTS, you are not affected by this backdoor — verify the version once, then leave it alone. Knowing precisely which of your machines are clean is worth as much as knowing which are not.</li><li>For teams: add dormant root-running packages to your audit rotation, and treat a security-flavored patch from a new or single-purpose contributor — especially one fixing a bug the same person filed — as a change that earns a second reader. That pattern has now worked twice.</li></ul>",
+  sources:"Google Security (Charlie Schaezlein, with Joshua Graham, Anthony Weems, and Drew Monroe), oss-security disclosure of the anacron backdoor (December 24, 2026) — the primary source for the mechanism, the timeline, and the experimental confirmation; Tenable, \"CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor\" (December 25, 2026, updated with fixed packages for Kali and Ubuntu), https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor; Ubuntu Security Notice USN-9926-1 (December 25, 2026), announcing anacron 2.3-50ubuntu1.1 for Ubuntu 26.10; Debian security tracker entry CVE-2026-159651 (CVSS 7.0). The payload has not been observed and no exploitation has been reported as of December 26, 2026; the identity behind the committing account is not established."},
  {slug:"the-warning-now-has-named-authors", title:"The warning now has named authors", meta:"Yesterday, the two companies whose undisclosed discoveries set this week's post-quantum acceleration in motion identified themselves. In a joint statement published December 5, OpenAI and Anthropic said that in recent months, while testing unreleased models, researchers at each company — separately — found weaknesses in some of the cryptography that protects the internet. That closes the loop on the week's central unknown: the discoveries behind the NSA's advisory PP-26-4956 and the joint agency statement now have named authors.", summary:"Yesterday, the two companies whose undisclosed discoveries set this week's post-quantum acceleration in motion identified themselves. In a joint statement published December 5, OpenAI and Anthropic said that in recent months, while testing unreleased models, researchers at each company — separately — found weaknesses in some of the cryptography that protects the internet.", date:"December 6, 2026",
   body:"<p>Yesterday, the two companies whose undisclosed discoveries set this week's post-quantum acceleration in motion identified themselves. In a joint statement published December 5, OpenAI and Anthropic said that in recent months, while testing unreleased models, researchers at each company — separately — found weaknesses in some of the cryptography that protects the internet. The companies confirmed they reported the findings promptly to the US government and consulted with officials on what to disclose and when, and that the government referred to these discoveries in its December 2 announcement. That closes the loop on the week's central unknown: the discoveries behind the NSA's advisory PP-26-4956 and the joint agency statement now have named authors. What they have not acquired is any public detail — and the statement is as precise about its limits as about its claims, which is why it is worth reading on its own terms.</p><p><strong>What the companies say.</strong> The weaknesses are in the underlying mathematics, and they \"have always existed.\" They do not affect NIST's post-quantum standards — the new algorithms, the statement notes, \"rely on different math principles that do not share the same weaknesses\" — and they \"aren't an immediate threat to the public.\" The findings are also, explicitly, <em>unrelated</em> to the four papers on lattice cryptography Anthropic published on November 30, a distinction this week's coverage has not always kept straight: the papers that probe the replacement algorithms' mathematics are a separate thread from the discoveries that prompted the migration warning. Both companies say they strongly support the government's call to accelerate, and are putting their own systems where their statement is: each is bringing its migration to post-quantum cryptography forward from several years out to the first half of 2027, with critical systems finishing earlier. They also describe their containment of the findings themselves: access restricted, security around their most capable models tightened, safeguards increased so the models cannot help develop new attacks on widely used cryptography — and, by deliberate choice, no publication of their methods or of the exact timelines of the discoveries. Testing unreleased models for cryptographic capability, they say, is something they do on purpose: \"finding weaknesses early gives defenders time to act.\"</p><p><strong>What the statement does not say.</strong> No algorithm is named. No key size, no protocol, no measure of how much weaker the affected mathematics has become, and no account of what exploiting the weaknesses would take. The reassurances — always existed, no immediate threat, standards unaffected — are the labs' own; the statement describes no independent verification of the findings. And one claim circulating this week is addressed by omission: neither company, and no agency, has confirmed the report that a specific elliptic curve, P-256, has been broken. It remains what it was when it surfaced on December 4 — an unconfirmed claim from a single relayed source, and this site is not printing it as fact.</p>",
   take:"<p>Our take. The week's sequence is now complete on the record: discoveries made by frontier models during pre-release testing; a government advisory urging immediate acceleration (December 2); NIST affirming confidence in the replacement standards while promising a tighter deprecation timeline (December 3); and now the discoverers naming themselves and their limits (December 5). Nothing in the labs' statement moves any date: the January 1, 2027 acquisition gate stands, twenty-six days from today, and the destination — CNSA 2.0 for national security systems, the NIST standards for everyone else — is unchanged. What the statement changes is the <em>character</em> of the trigger. Until yesterday, \"AI capability\" was the government's characterization of why it was accelerating a schedule set for quantum reasons. Now the mechanism is stated by the labs themselves: their models, tested before release, found real weaknesses in deployed cryptography's mathematics, and the findings were serious enough to route to the government and withhold from publication. Readers should hold both halves of that at once — the weaknesses are real enough to have reorganized two governments' and several industries' calendars, and unproven, in public, in every particular that would let anyone else judge their severity. Planning on the published dates, as we advised yesterday, remains the only response the public record supports.</p>",
@@ -1577,7 +1636,8 @@ var PAGE_SEO={
  about:{title:"About Karel Baloun — Founder, Safer Together | Facebook\u2019s First Senior Engineer to Cybersecurity", desc:"Karel Baloun: Facebook\u2019s first senior software engineer, author of Inside Facebook, UC Berkeley Master of Information and Cybersecurity, founder of i2we and Sunnytize.me, CTO of UltraSignup — now relaunching Safer Together LLC."},
  insights:{title:"Insights — Cybersecurity Guides for Small-Business Owners | Safer Together", desc:"Plain-English guides: what a cybersecurity baseline covers, incident response plans vs tabletop exercises, and an AI-use information-risk checklist for small-business owners."},
  "recent-events":{title:"Recent Events — Our Take on the News | Safer Together", desc:"Short news analysis from Safer Together: what happened, our take, and what to do — starting with PHP2Shell and eMudhra\u2019s broken key ceremony, and the Collabora and Arista flaws CISA flagged on October 23, 2026."},
- contact:{title:"Get in Touch | Safer Together", desc:"Tell Safer Together about your business: company size, main concern, timing, and preferred next step. Advice and training for small businesses — preparation, not emergency response."}
+ contact:{title:"Get in Touch | Safer Together", desc:"Tell Safer Together about your business: company size, main concern, timing, and preferred next step. Advice and training for small businesses — preparation, not emergency response."},
+ client:{title:"Client Login — Pay for Consulting Services | Safer Together", desc:"Clients of Safer Together Protection LLC can pay for cybersecurity consulting services securely through Stripe."}
 };
 function setSEO(page, article, kind){
   var s = article ? {title: article.title + (kind==="event" ? " | Safer Together — Recent Events" : " | Safer Together Insights"), desc: article.meta} : PAGE_SEO[page];
@@ -1597,11 +1657,13 @@ function route(){
   else if(parts[0]==="services") page="services";
   else if(parts[0]==="about") page="about";
   else if(parts[0]==="contact") page="contact";
+  else if(parts[0]==="client") page="client";
   else if(parts[0]==="insights" && parts[1]){ page="article"; article=renderArticle(parts[1]); }
   else if(parts[0]==="insights") page="insights";
   else if(parts[0]==="recent-events" && parts[1]){ page="event"; article=renderEvent(parts[1]); kind="event"; }
   else if(parts[0]==="recent-events") page="recent-events";
   document.querySelectorAll(".page").forEach(function(p){ p.classList.toggle("active", p.dataset.page===page); });
+  if(page==="client" && typeof refreshClientGate==="function") refreshClientGate();
   setSEO(page, article, kind);
   window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
   window.scrollTo(0,0);
@@ -1614,8 +1676,59 @@ function bindNav(root){
 }
 window.addEventListener("hashchange", route);
 
+/* ---------- Client gate ---------- */
+var CLIENT_PW="Together2026";
+var CLIENT_KEY="st-client-unlocked";
+function clientUnlocked(){
+  if(window.__stClientUnlocked) return true;
+  try{ return sessionStorage.getItem(CLIENT_KEY)==="1"; }catch(e){ return false; }
+}
+function setClientUnlocked(v){
+  window.__stClientUnlocked=v;
+  try{ if(v) sessionStorage.setItem(CLIENT_KEY,"1"); else sessionStorage.removeItem(CLIENT_KEY); }catch(e){}
+}
+function refreshClientGate(){
+  var gate=document.getElementById("clientGate");
+  var pay=document.getElementById("clientPay");
+  if(!gate||!pay) return;
+  var ok=clientUnlocked();
+  gate.hidden=ok;
+  pay.hidden=!ok;
+}
+function initClient(){
+  var form=document.getElementById("clientGateForm");
+  if(form){
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var inp=document.getElementById("clientPw");
+      var err=document.getElementById("clientPwErr");
+      if(inp && inp.value===CLIENT_PW){
+        setClientUnlocked(true);
+        if(err) err.classList.remove("show");
+        inp.value="";
+        refreshClientGate();
+        window.scrollTo(0,0);
+      }else{
+        if(err) err.classList.add("show");
+        if(inp){ inp.focus(); inp.select(); }
+      }
+    });
+  }
+  var lock=document.getElementById("clientLock");
+  if(lock){
+    lock.addEventListener("click", function(){
+      setClientUnlocked(false);
+      var err=document.getElementById("clientPwErr");
+      if(err) err.classList.remove("show");
+      refreshClientGate();
+      window.scrollTo(0,0);
+    });
+  }
+  refreshClientGate();
+}
+
 /* ---------- Init ---------- */
-renderCSF(); renderServices(); renderArticles(); renderEvents(); renderFaqs(); renderCheck(); initForm(); initBooking(); bindNav(document); route();
+renderCSF(); renderServices(); renderArticles(); renderEvents(); renderFaqs(); renderCheck(); initForm(); initBooking(); initClient(); bindNav(document); route();
 </script>
 </body>
 </html>
